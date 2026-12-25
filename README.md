@@ -24,3 +24,13 @@ The frontend and complete application source tree from the previously inspected 
 ## Production safety
 
 Existing user records and existing tables were preserved. No database schema or student data was changed as part of the AI backend fix.
+
+
+## Mozaker AI backend snapshot
+
+- Supabase Edge Function: `mozaker-api` — production version **104** (ACTIVE).
+- Tutor prompt version: `mozaker-tutor-v8.7`.
+- This repository tracks the deployed backend TypeScript snapshot under `supabase/functions/mozaker-api/`.
+- v104 adds broader school-question intent routing, independent review for recognized-subject conceptual answers, and a student-visible warning when a reviewer flags an issue that deterministic checks cannot confirm.
+- No database schema, student records, provider credentials, or secrets are included in this snapshot.
+- The full frontend is not included in this repository snapshot.

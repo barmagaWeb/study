@@ -215,6 +215,7 @@ export function analyzeRequest(input: {
   const verificationLevel: VerificationLevel = (isMath || chemistryEquationTask)
     ? (isMath && !chemistryEquationTask && difficulty !== "easy" ? "engine_and_review" : "engine")
     : educationalIntent === "grammar_analysis" ? "engine_and_review"
+    : (educationalIntent === "explanation_request" || educationalIntent === "direct_question") && !!subject && subject !== "البرمجة" ? "engine_and_review"
     : hasPhysicsOrEngCalc
       ? (difficulty === "hard" ? "engine_and_review" : "engine")
     : taskClass === "grading" || taskClass === "exam" ? "rubric"

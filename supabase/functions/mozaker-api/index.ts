@@ -1189,7 +1189,7 @@ async function handleRequest(req, ctx) {
         const taken = modelKey(writerModel || configuredModels[writer]);
         return chain.filter(name => name !== writer && modelKey(configuredModels[name]) !== taken);
       };
-      const domainTag = analysis.isArabicGrammar ? "arabic" : analysis.isScience ? "science" : analysis.isMath ? "math" : undefined;
+      const domainTag = analysis.isArabicGrammar ? "arabic" : analysis.isScience ? "science" : analysis.isMath ? "math" : analysis.verificationLevel === "engine_and_review" ? "reasoning" : undefined;
       const review = async (text, avoid, avoidModel) => {
         const order = independentOf(avoid, avoidModel);
         const reviewerPrompt = domainTag ? reviewerSystemFor(domainTag) : REVIEWER_SYSTEM;
