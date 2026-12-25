@@ -219,9 +219,10 @@ export async function runTutorPipeline(d: PipelineDeps): Promise<PipelineResult>
 
   // 5: independent review only where the engine could not vouch for the answer
   let reviewed = false, reviewVerdict: VerificationOut["reviewVerdict"] = null;
+  let reviewRepairAccepted = false;
   const reviewIssues: ReviewIssue[] = [];
   const coverageGap = report.status === "unchecked" || report.status === "partial";
-  const domainAllowsReview = d.isMath || d.domain === "arabic" || d.domain === "science";
+  const domainAllowsReview = d.isMath || d.domain === "arabic" || d.domain === "science" || d.domain === "reasoning";
   if (d.review && domainAllowsReview && d.difficulty !== "easy" && coverageGap && report.refuted === 0) {
     t0 = now();
     try {
@@ -241,7 +242,7 @@ export async function runTutorPipeline(d: PipelineDeps): Promise<PipelineResult>
               && (again.status === "verified" || again.verified > report.verified);
             stages.push({ stage: "repair", ok: accepted, detail: "review_guided_revision", ms: now() - repairStarted, provider: next.provider, model: next.model });
             stages.push({ stage: "verify", ok: true, detail: "after_review_repair " + again.status, tool: again.engine });
-            if (accepted) { current = next; report = again; corrected = true; reviewVerdict = "repaired"; }
+            if (accepted) { current = next; report = again; corrected = true; reviewRepairAccepted = true; reviewVerdict = "repaired"; }
           } else {
             stages.push({ stage: "repair", ok: false, detail: "unusable_review_repair", ms: now() - repairStarted, provider: next.provider, model: next.model });
           }
@@ -252,7 +253,10 @@ export async function runTutorPipeline(d: PipelineDeps): Promise<PipelineResult>
 
   const reviewUncertain = reviewVerdict === "unsure" || (d.review && domainAllowsReview && d.difficulty !== "easy" && coverageGap && !reviewed);
   const reviewNoteText = reviewUncertain ? "\n\n> ⚠️ لم تكن المراجعة المستقلة حاسمة؛ لا تعتبر الإجابة مؤكدة قبل مراجعتها." : "";
-  const notes = verificationWarning(report.issues) + uncheckedNote(report, d.isMath && reviewVerdict !== "correct" && reviewVerdict !== "repaired") + reviewNoteText + incompleteNote;
+  const reviewFlagNote = reviewVerdict === "incorrect" && !reviewRepairAccepted
+    ? "\n\n> ⚠️ المراجع المستقل اعترض على نقاط في الإجابة، لكن محرك التحقق لم يتمكن من إثبات تصحيحها؛ لا تعتمد عليها قبل مراجعتها.\n" + reviewIssues.slice(0, 2).map(i => "- " + i.problem + (i.correction ? " (اقتراح غير مؤكد: " + i.correction + ")" : "")).join("\n")
+    : "";
+  const notes = verificationWarning(report.issues) + uncheckedNote(report, d.isMath && reviewVerdict !== "correct" && reviewVerdict !== "repaired") + reviewNoteText + reviewFlagNote + incompleteNote;
   const errorCategories = [...new Set([
     ...report.issues.map(i => i.errorCategory).filter((c): c is ErrorCategory => !!c),
     ...reviewIssues.map(i => i.category).filter((c): c is ErrorCategory => !!c),
