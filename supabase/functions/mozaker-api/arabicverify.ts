@@ -193,6 +193,40 @@ export function verifyArabicGrammar(answer: string, context = ""): ArabicGrammar
     });
   }
 
+  // 1b. إنَّ governs nouns, not verbs; it نصب الاسم وترفع الخبر.
+  const wrongInnaGovernment =
+    /(?:ان|انّ)[^\n.]{0,120}(?:يرفع|ترفع)\s+(?:الفعل|الاسم بعده|الاسم الذي بعدها)/.test(n)
+    || /حرف نصب[^\n.]{0,70}يرفع\s+(?:الفعل|الاسم بعده)/.test(n)
+    || /(?:ان|انّ)[^\n.]{0,100}(?:ينصب|تنصب)\s+الفعل/.test(n);
+  if (wrongInnaGovernment) {
+    reports.push({
+      kind: "arabic_grammar",
+      rule: "inna_governs_nouns_not_verbs",
+      text: "القاعدة المنسوبة إلى إنَّ",
+      line: findLine(raw, /إن|ان/),
+      verdict: "refuted",
+      method: "arabic_grammar_rules",
+      errorCategory: "linguistic",
+      detail: "نُسب إلى «إنَّ» عملٌ في الفعل أو قيل إنها ترفع الاسم الذي يليها، وهذا غير صحيح.",
+      expected: "«إنَّ» حرف توكيد ونصب ناسخ: تنصب اسمها وترفع خبرها، ولا تعمل في الفعل.",
+    });
+  }
+
+  // Reject malformed labels such as «علامة النصب للرفع السالم».
+  if (/علامه النصب للرفع السالم|علامه النصب للرفع(?:\s|$)/.test(n)) {
+    reports.push({
+      kind: "arabic_grammar",
+      rule: "invalid_inflection_sign_explanation",
+      text: "صياغة سبب علامة الإعراب",
+      line: findLine(raw, /علامة|علامه/),
+      verdict: "refuted",
+      method: "arabic_grammar_rules",
+      errorCategory: "missing_explanation",
+      detail: "سبب العلامة صيغ بمصطلح غير صحيح؛ «الرفع السالم» ليس نوعًا إعرابيًا يفسر نصب الاسم المفرد.",
+      expected: "قل: الفتحة علامة النصب الأصلية للاسم المفرد هنا.",
+    });
+  }
+
   // 2. Five nouns membership check when enumerating الأسماء الخمسة
   if (/الاسماء الخمسه/.test(n) && /(?:هي|تتكون من|تشمل|عباره عن|:)/.test(n)) {
     const snippetMatch = /الاسماء الخمسه[^.\n؟!]{0,180}/.exec(n);

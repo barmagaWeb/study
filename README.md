@@ -28,9 +28,8 @@ Existing user records and existing tables were preserved. No database schema or 
 
 ## Mozaker AI backend snapshot
 
-- Supabase Edge Function: `mozaker-api` — production version **104** (ACTIVE).
+- Supabase Edge Function: `mozaker-api` — production version **106** (ACTIVE).
 - Tutor prompt version: `mozaker-tutor-v8.7`.
-- This repository tracks the deployed backend TypeScript snapshot under `supabase/functions/mozaker-api/`.
-- v104 adds broader school-question intent routing, independent review for recognized-subject conceptual answers, and a student-visible warning when a reviewer flags an issue that deterministic checks cannot confirm.
-- No database schema, student records, provider credentials, or secrets are included in this snapshot.
+- v106 adds deterministic checks for incorrect explanations of `إنَّ` and malformed inflection-sign terminology, marks unchecked Arabic rule explanations as partial, and requests independent review for Arabic grammar answers even at easy difficulty.
+- No database schema, student records, provider credentials, or secrets are included.
 - The full frontend is not included in this repository snapshot.
