@@ -221,9 +221,11 @@ export async function runTutorPipeline(d: PipelineDeps): Promise<PipelineResult>
   let reviewed = false, reviewVerdict: VerificationOut["reviewVerdict"] = null;
   let reviewRepairAccepted = false;
   const reviewIssues: ReviewIssue[] = [];
-  const coverageGap = report.status === "unchecked" || report.status === "partial";
+  const coverageGap = report.status === "unchecked" || report.status === "partial" || d.domain === "arabic";
   const domainAllowsReview = d.isMath || d.domain === "arabic" || d.domain === "science" || d.domain === "reasoning";
-  if (d.review && domainAllowsReview && d.difficulty !== "easy" && coverageGap && report.refuted === 0) {
+  // Arabic parsing can be fully matched while the surrounding explanations remain unchecked;
+  // always request an independent reviewer for Arabic grammar answers, including easy questions.
+  if (d.review && domainAllowsReview && (d.domain === "arabic" || d.difficulty !== "easy") && coverageGap && report.refuted === 0) {
     t0 = now();
     try {
       const rv = await d.review(current.text, current.provider, current.model);
