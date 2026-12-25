@@ -202,6 +202,23 @@ export async function verifyAnswer(answer: string, opts: { context?: string; ser
     }
   } catch { /* Unsupported or malformed parsing requests must not break the answer path. */ }
 
+  // The closed-school parser checks word roles/cases/signs, not every explanatory sentence.
+  // Mark accompanying rule explanations as unverified so a partial parse cannot certify the whole answer.
+  if (opts.domain === "arabic" && reports.some(r => r.method === "closed_school_arabic_parser")
+      && /(?:سبب|لان|علامه|حرف|قاعده|الشرح|شرح مبسط|يرفع|تنصب|ينصب|يجر)/.test(normAr(text))) {
+    reports.push({
+      id: "ARX",
+      kind: "arabic_explanation_coverage",
+      text: "التعليلات والقواعد المصاحبة للإعراب",
+      line: -1,
+      verdict: "unverified",
+      method: "none",
+      engine: "local",
+      detail: "المحلل تحقق من وظائف الكلمات وحالاتها وعلاماتها المدعومة، لكنه لا يثبت تلقائياً صحة كل تعليل لفظي أو قاعدة عامة في الشرح.",
+      reason: "explanatory_claims_not_fully_covered",
+    });
+  }
+
   // Plain arithmetic the claim extractor did not already cover (kept from the original checker so nothing regresses).
   try {
     const seen = new Set(reports.filter(r => r.kind === "numeric").map(r => norm(r.text)));
