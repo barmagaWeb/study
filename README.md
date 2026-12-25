@@ -1,6 +1,6 @@
 # Mozaker
 
-This repository currently tracks the production Supabase migration history for Mozaker.
+This repository tracks production Supabase migrations and the Mozaker AI Edge Function source.
 
 ## Latest database migration
 
@@ -9,10 +9,18 @@ This repository currently tracks the production Supabase migration history for M
 - Uses service-role-only access for the new tables and guarded database functions.
 - Applied to the connected production project and verified after deployment.
 
-## Source snapshot status
+## AI backend source
 
-The uploaded `Mozaker-site-final(1).zip` was inspected. Its full application source tree has not yet been committed to this repository; this repository currently contains the database migration and this status file only. The local SQLite database files are intentionally not committed, to avoid publishing local or sample data.
+- `supabase/functions/mozaker-api/` contains the deployed `mozaker-api` Edge Function source and its TypeScript dependencies.
+- Production Edge Function version: **103**.
+- Tutor prompt registry version: **mozaker-tutor-v8.6**.
+- The source includes request classification, provider routing, Arabic grammar parsing and verification, answer review, math/science checks, audit handling, and learning signals.
+- Secrets are not committed. Provider credentials remain in Supabase Edge Function environment variables.
+
+## Full application source
+
+The frontend and complete application source tree from the previously inspected `Mozaker-site-final(1).zip` are not yet committed here. This repository currently contains the production migration history, AI Edge Function source, and this status file. Local SQLite data files are intentionally not committed.
 
 ## Production safety
 
-Existing user records and existing tables were preserved. The migration is additive and does not replace the live database with the SQLite files from the archive.
+Existing user records and existing tables were preserved. No database schema or student data was changed as part of the AI backend fix.
