@@ -207,7 +207,7 @@ const MODE_INSTRUCTIONS = {
   pdf_teacher: "الوضع: معلم يشرح ملف PDF. اقرأ المستند نفسه بما فيه الرسوم والجداول والمعادلات. ابدأ بخريطة قصيرة للموضوع، ثم اشرح جزءاً واحداً في كل مرة: عرّف المصطلحات وفسّر الأمثلة والرسوم واذكر الأخطاء الشائعة، ثم اطرح أسئلة قصيرة للتحقق واطلب من الطالب المتابعة. لا تختلق نصاً أو رقم صفحة. وإذا كان جزء غير مقروء فصرّح بذلك."
 };
 
-export const TUTOR_PROMPT_VERSION = "mozaker-tutor-v8.6";
+export const TUTOR_PROMPT_VERSION = "mozaker-tutor-v8.7";
 export const TUTOR_PROMPT_REGISTRY_TEXT = [GLOBAL_PROMPT, VERIFICATION_PROMPT, FORMAT_PROMPT, VISUAL_PROTOCOL, FOLLOWUP_PROTOCOL, JSON.stringify([MODE_INSTRUCTIONS, SUBJECT_RULES_TEXT, INTENT_RULES_TEXT, QUESTION_TYPE_TEXT, FOLLOWUP_CONSISTENCY]), TUTORING_REGISTRY_TEXT].join("\n\n");
 
 export function buildSystemPrompt({ mode, task, hasDocument, profile, context, digest, requestGuidance = "", lengthOverride = "", smallTalk = false }) {
@@ -289,7 +289,7 @@ const INTENT_RULES = [
   ["code", kw(["كود", "برمجة", "صحح الكود", "debug", "function", "python", "javascript", "java", "c\\+\\+", "html", "sql", "bug", "error"])],
   ["solve", kw(["حل", "احسب", "أوجد", "اوجد", "جد", "استنتج", "solve", "calculate", "compute", "find the value"])],
   ["memorize", kw(["احفظ", "احفظني", "حفظ", "ازاي احفظ", "طريقة حفظ", "memori[sz]e", "mnemonic"])],
-  ["explain", kw(["اشرح", "اشرحلي", "اشرح لي", "تشرح", "تشرحلي", "تشرح لي", "ممكن تشرح", "ممكن تفسر", "ممكن توضح", "فهمني", "عايز افهم", "عاوز افهم", "وضح", "وضّح", "وضحلي", "وضح لي", "يعني ايه", "يعني إيه", "ما هو", "ما هي", "ما معنى", "ايه هو", "إيه هو", "ايه هي", "إيه هي", "المقصود من", "لماذا", "ليه", "كيف", "ازاي", "explain", "can you explain", "could you explain", "what is", "what are", "how does", "why"])],
+  ["explain", kw(["اشرح", "اشرحلي", "اشرح لي", "تشرح", "تشرحلي", "تشرح لي", "ممكن تشرح", "ممكن تفسر", "ممكن توضح", "فهمني", "عايز افهم", "عاوز افهم", "وضح", "وضّح", "وضحلي", "وضح لي", "يعني ايه", "يعني إيه", "ما هو", "ما هي", "ما معنى", "ايه هو", "إيه هو", "ايه هي", "إيه هي", "المقصود من", "لماذا", "ليه", "كيف", "ازاي", "اذكر", "عدد", "عدّد", "عرف", "عرّف", "ما المقصود", "ما سبب", "ما أسباب", "ما نتيجة", "ما نتائج", "علل", "فسر", "فسّر", "استخرج", "بيّن", "بين", "explain", "can you explain", "could you explain", "what is", "what are", "how does", "why", "define", "list", "state", "describe", "who is", "when was", "where is"])],
   ["write", kw(["اكتب", "اكتبلي", "صغ", "صياغة", "موضوع تعبير", "مقال", "write", "essay", "paragraph"])]
 ];
 
